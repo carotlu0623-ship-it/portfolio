@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  font-size: 20px; /* Further increased base font size */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow: hidden; /* Prevent scrolling as requested */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.perspective-container {
+  perspective: 1000px;
+}
+
+.tilted-poster {
+  transform: rotateY(-25deg);
+  transition: transform 0.5s ease;
+}
+
+.tilted-poster:hover {
+  transform: rotateY(0deg) scale(1.05);
+}
+
+/* Custom transitions for view switching */
+.view-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.view-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms, transform 500ms;
+}
+.view-exit {
+  opacity: 1;
+}
+.view-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
